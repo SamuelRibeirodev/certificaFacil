@@ -2,7 +2,7 @@
 .estrelas { display: flex; gap: 8px; }
 .estrelas button {
   flex: 1; min-height: 56px; cursor: pointer;
-  border-radius: 12px; border: 2px solid var(--line); background: var(--card);
+  border-radius: var(--r-sm); border: 2px solid var(--line); background: var(--card);
   font-size: 20px; font-weight: 700;
 }
 .estrelas button.on { background: var(--pri); color: var(--priInk); border-color: var(--pri); }

@@ -1,22 +1,27 @@
 /* Cores, fonte e regras gerais */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#eef2f8, #0c1222);
-  --card: light-dark(#fff, #161f36);
-  --ink: light-dark(#101a30, #eef1f8);
-  --mut: light-dark(#4c5870, #a7b1c7);
-  --line: light-dark(#d4dbe7, #2a3554);
-  --pri: light-dark(#14306b, #86a6ff);
-  --priInk: light-dark(#fff, #0a1020);
-  --soft: light-dark(#e3eaf7, #1e2946);
-  --pos: #17703f;
-  --neg: #b0431a;
-  --azul: #1f4fbf;
-  --verde: #17703f;
-  --laranja: #c2541b;
-  --petroleo: #0f6e7a;
-  --ardosia: #3b4a66;
+  /* Papel e tinta */
+  --bg: light-dark(#f6f3ea, #0d1716);
+  --card: light-dark(#fffdf7, #15211f);
+  --ink: light-dark(#1b2422, #eef3f1);
+  --mut: light-dark(#5b6763, #a9b7b3);
+  --line: light-dark(#e2dccb, #2a3a37);
+  /* Marca: verde-petróleo e amarelo-sol */
+  --pri: light-dark(#0e4f4a, #5fc7bb);
+  --priInk: light-dark(#fff, #06201d);
+  --petroleo: #0e4f4a;
+  --sol: #f2b705;
+  --solInk: #2a2000;
+  --soft: light-dark(#e6eee9, #1c2c29);
+  /* Resultado da certidão */
+  --pos: #1f7a46;
+  --neg: #b3401e;
+  /* Formas: cantos mais retos, como papel e prancheta */
+  --r: 10px;
+  --r-sm: 8px;
   --menu: 230px;
+  --titulo: "Space Grotesk", "Atkinson Hyperlegible", system-ui, sans-serif;
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
@@ -31,7 +36,7 @@ body {
   overflow-x: clip;
 }
 
-h1, h2, h3 { line-height: 1.12; margin: 0 0 .4em; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.12; margin: 0 0 .4em; letter-spacing: -.3px; }
 h2 { font-size: clamp(24px, 4vw, 32px); }
 p { margin: .3em 0 .8em; }
 

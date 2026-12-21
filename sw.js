@@ -1,5 +1,5 @@
 // Guarda o app no celular para abrir mesmo sem internet.
-const CACHE = 'certidao-facil-v2';
+const CACHE = 'certidao-facil-v3';
 
 const ARQUIVOS = [
   './',

@@ -1,17 +1,17 @@
 /* Digitalizar: ajuste das pontas, leitura e resultado */
-.scan { background: #0b0f1a; border-radius: 20px; padding: 12px; color: #fff; }
-.scan svg { display: block; width: 100%; max-height: 62vh; touch-action: none; border-radius: 12px; }
-.sc-area { fill: #2f6bff33; stroke: #4f8bff; }
-.sc-ponto { fill: #fff; stroke: #2f6bff; stroke-width: 6; }
+.scan { background: #0a1a18; border-radius: var(--r); padding: 12px; color: #fff; }
+.scan svg { display: block; width: 100%; max-height: 62vh; touch-action: none; border-radius: var(--r-sm); }
+.sc-area { fill: #f2b70526; stroke: var(--sol); }
+.sc-ponto { fill: var(--sol); stroke: #0a1a18; stroke-width: 6; }
 .sc-canto { cursor: grab; }
 
-/* Linha azul passando sobre a folha enquanto lê */
-.lendo { position: relative; overflow: hidden; border-radius: 12px; background: #fff; }
+/* Linha amarela passando sobre a folha enquanto lê */
+.lendo { position: relative; overflow: hidden; border-radius: var(--r); background: #fff; }
 .lendo img { display: block; width: 100%; max-height: 62vh; object-fit: contain; }
 .lendo::after {
   content: ""; position: absolute; left: 0; right: 0; height: 70px; top: -70px;
-  background: linear-gradient(#4f8bff00, #4f8bff66, #4f8bff00);
-  border-bottom: 3px solid #4f8bff;
+  background: linear-gradient(#f2b70500, #f2b70555, #f2b70500);
+  border-bottom: 3px solid var(--sol);
   animation: varre 1.8s linear infinite;
 }
 @keyframes varre { to { top: 100%; } }

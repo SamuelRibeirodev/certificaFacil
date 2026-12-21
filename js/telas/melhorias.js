@@ -4,7 +4,7 @@ import { esc } from '../util/formatar.js';
 
 const PARTES = ['Digitalizar mandado', 'Perguntas da certidão', 'Texto da certidão', 'Histórico', 'Outra coisa'];
 const TIPOS = { ideia: 'Ideia', problema: 'Problema', elogio: 'Elogio' };
-const COR_TIPO = { ideia: 'azul', problema: 'neg', elogio: 'pos' };
+const COR_TIPO = { ideia: 'pri', problema: 'neg', elogio: 'pos' };
 
 export function textoSugestoes() {
   const itens = store.fb.map((x, i) =>

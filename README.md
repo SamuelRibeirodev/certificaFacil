@@ -19,6 +19,13 @@ App para oficial de justiça **digitalizar o mandado**, ler os dados automaticam
 - Guardar dados fora do aparelho
 - Ler mandado escrito à mão ou foto muito escura
 
+## Identidade visual
+- **Conceito:** o oficial na rua, com o papel na mão. O símbolo são os 4 cantos de scanner enquadrando a folha.
+- **Cores:** verde-petróleo `#0E4F4A` (principal), amarelo-sol `#F2B705` (destaque), fundo cor de papel `#F6F3EA`. Verde e vermelho só para certidão positiva e negativa.
+- **Letras:** Space Grotesk nos títulos, Atkinson Hyperlegible no texto (feita para leitura fácil).
+- **Formas:** cantos retos (8 a 10px) e bordas finas, como papel e prancheta.
+- Tudo fica em variáveis no `css/base.css`.
+
 ## Estrutura
 
 ```

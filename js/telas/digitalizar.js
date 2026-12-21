@@ -9,7 +9,7 @@ const escolher = () => `
     <h2>Digitalizar mandado</h2>
     <p>Coloque o mandado numa mesa escura, com boa luz, e fotografe a folha inteira.</p>
     <div class="stack">
-      <label class="btn pri big" for="cam" style="margin:0">${ICONES.camera}Abrir câmera<small>Tirar foto agora</small></label>
+      <label class="btn sol big" for="cam" style="margin:0">${ICONES.camera}Abrir câmera<small>Tirar foto agora</small></label>
       <label class="btn small" for="gal" style="margin:0">${ICONES.galeria}Escolher foto da galeria</label>
     </div>
     <input id="cam" type="file" accept="image/*" capture="environment" hidden>
@@ -31,7 +31,7 @@ const ajustar = () => `
       <button class="btn small" type="button" data-act="girar">Girar</button>
       <button class="btn small" type="button" data-act="outra-foto">Outra foto</button>
     </div>
-    <div class="stack"><button class="btn pri" type="button" data-act="processar">${ICONES.digitalizar}Digitalizar e ler</button></div>
+    <div class="stack"><button class="btn sol" type="button" data-act="processar">${ICONES.digitalizar}Digitalizar e ler</button></div>
   </div>`;
 
 const lendo = () => `
