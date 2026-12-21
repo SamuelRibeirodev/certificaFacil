@@ -1,248 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Certidão Fácil</title>
-  <meta name="claude:search"
-    content="Protótipo de aplicativo para oficial de justiça montar certidões de mandados de citação e intimação, positivas ou negativas. A pessoa responde perguntas simples, uma por tela, com botões grandes, e recebe o texto da certidão pronto para conferir e copiar. Visual azul-marinho com letras grandes, pensado para celular.">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="claude:search" content="Aplicativo para oficial de justiça digitalizar o mandado com a câmera, ler os dados automaticamente e montar certidões de citação e intimação, positivas ou negativas. Tela inicial em blocos coloridos, perguntas uma por tela com botões grandes, histórico e aba de melhorias para enviar sugestões. Visual azul-marinho, funciona no celular e no computador.">
   <meta name="theme-color" content="#14306b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icones/icone.svg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/telas/inicio.css">
+  <link rel="stylesheet" href="css/telas/digitalizar.css">
+  <link rel="stylesheet" href="css/telas/certidao.css">
+  <link rel="stylesheet" href="css/telas/melhorias.css">
 </head>
-
 <body>
-  <header>
-    <div class="in"><b>Certidão Fácil</b><button id="home" type="button">Início</button></div>
-  </header>
-  <div class="bar"><i id="prog"></i></div>
-  <main id="app"></main>
+  <div class="shell">
+    <nav class="tabs" id="tabs" aria-label="Menu">
+      <div class="marca"><img src="assets/icones/icone.svg" alt="" width="36" height="36">Certidão Fácil</div>
+      <button type="button" data-tab="inicio"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+      <button type="button" data-tab="historico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</button>
+      <button type="button" data-tab="melhorias"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg>Melhorias</button>
+      <button type="button" data-tab="perfil"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+    </nav>
+
+    <main id="app"></main>
+  </div>
+
   <div class="foot" id="foot" hidden>
-    <div class="in"><button class="btn small back" id="voltar" type="button">Voltar</button><button class="btn pri"
-        id="seguir" type="button">Continuar</button></div>
+    <div class="in">
+      <button class="btn small back" id="voltar" type="button">Voltar</button>
+      <button class="btn pri" id="seguir" type="button">Continuar</button>
+    </div>
   </div>
 
-  <script>
-    {
-      const KEY = 'certidao-facil-v1';
-      const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
-      const now = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') };
-      const novo = () => ({
-        ato: 'citacao', mandado: '', processo: '', nome: '', gen: 'f', end: '', res: '',
-        pos: { data: today(), hora: now(), contrafe: '', ciente: '' },
-        neg: { tent: [{ data: today(), hora: now() }], motivo: '', infNome: '', infGen: 'f', infRel: '', novo: '', obs: '' },
-        dil: { tipo: '', guia: '', valor: '' }, texto: '', editado: false
-      });
-      let S = { step: 'inicio', c: novo(), err: '' };
-      let store = { cfg: { oficial: '', cidade: '' }, hist: [] };
-      let foto = '';
-      try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) store = { cfg: s.cfg || store.cfg, hist: s.hist || [] } } catch (e) { }
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)) } catch (e) { } };
-      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const $ = id => document.getElementById(id);
-      const get = p => p.split('.').reduce((o, k) => o?.[k], S.c);
-      const set = (p, v) => { const k = p.split('.'); let o = S.c; while (k.length > 1) o = o[k.shift()]; o[k[0]] = v; if (p !== 'texto') S.c.editado = false };
-
-      /* ---------- texto da certidão ---------- */
-      const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-      const dbr = d => d ? d.split('-').reverse().join('/') : '';
-      const hbr = h => h ? h.replace(':', 'h') : '';
-      const extenso = () => { const d = new Date(); return d.getDate() + ' de ' + MES[d.getMonth()] + ' de ' + d.getFullYear() };
-      const REL = { morador: ['morador do imóvel', 'moradora do imóvel'], vizinho: ['vizinho', 'vizinha'], porteiro: ['porteiro', 'porteira'], zelador: ['zelador', 'zeladora'], parente: ['parente', 'parente'] };
-      function gerar() {
-        const c = S.c, f = c.gen === 'f', art = f ? 'a' : 'o', trat = f ? 'a Sra.' : 'o Sr.';
-        const dest = f ? 'a destinatária' : 'o destinatário', qual = f ? 'a qual' : 'o qual';
-        const cit = c.ato === 'citacao';
-        const abre = `CERTIFICO eu, Oficial de Justiça, que em cumprimento ao mandado nº ${c.mandado}${c.processo ? `, extraído dos autos do processo nº ${c.processo}` : ''}`;
-        let corpo;
-        if (c.res === 'pos') {
-          const p = c.pos;
-          corpo = `${abre}, no dia ${dbr(p.data)}, às ${hbr(p.hora)}, dirigi-me ao endereço ${c.end} e, aí sendo, ${cit ? 'CITEI' : 'INTIMEI'} ${trat} ${c.nome.toUpperCase()} de todo o conteúdo do mandado, cuja leitura lhe fiz, ${qual} ${p.contrafe === 'recebeu' ? 'aceitou a contrafé que lhe ofereci' : 'recusou-se a receber a contrafé que lhe ofereci'} e ${p.ciente === 'assinou' ? 'exarou sua nota de ciente no mandado' : 'recusou-se a exarar a nota de ciente no mandado'}.`;
-        } else {
-          const n = c.neg, t = n.tent.filter(x => x.data);
-          const quando = t.length === 1 ? `no dia ${dbr(t[0].data)}, às ${hbr(t[0].hora)},` :
-            (() => { const l = t.map(x => `${dbr(x.data)}, às ${hbr(x.hora)}`); return 'nos dias ' + l.slice(0, -1).join(', ') + ' e ' + l.at(-1) + ',' })();
-          const mot = {
-            mudou: `tendo em vista que ${dest} mudou-se do local${n.novo ? `, residindo atualmente em ${n.novo}` : ', em lugar ignorado'}`,
-            desconhecido: `tendo em vista que ${dest} é ${f ? 'desconhecida' : 'desconhecido'} no local`,
-            naolocal: `tendo em vista que não localizei o endereço indicado no mandado${n.obs ? `: ${n.obs}` : ''}`,
-            ausente: `tendo em vista que, nas oportunidades em que estive no local, não ${art} encontrei`,
-            falecido: `tendo em vista que ${dest} faleceu${n.obs ? `, ${n.obs}` : ''}`
-          }[n.motivo];
-          const inf = n.infNome && ['mudou', 'desconhecido', 'falecido'].includes(n.motivo) ?
-            `, conforme informação prestada ${n.infGen === 'f' ? 'pela Sra.' : 'pelo Sr.'} ${n.infNome}${n.infRel ? `, ${REL[n.infRel][n.infGen === 'f' ? 1 : 0]}${n.infRel === 'parente' ? ` d${art} ${f ? 'destinatária' : 'destinatário'}` : ''}` : ''}` : '';
-          corpo = `${abre}, dirigi-me ${quando} ao endereço ${c.end} e, aí sendo, DEIXEI DE ${cit ? 'CITAR' : 'INTIMAR'} ${trat} ${c.nome.toUpperCase()}, ${mot}${inf}.`;
-        }
-        const dil = c.dil.tipo === 'guia' ? `\n\nDiligência: guia nº ${c.dil.guia}${c.dil.valor ? ` – R$ ${c.dil.valor}` : ''}.` : c.dil.tipo === 'gratuito' ? '\n\nAto gratuito.' : '';
-        const cfg = store.cfg;
-        return `CERTIDÃO\n\n${corpo} O referido é verdade e dou fé.${dil}\n\n${cfg.cidade ? cfg.cidade + ', ' : ''}${extenso()}.\n\n${cfg.oficial ? cfg.oficial + '\n' : ''}Oficial de Justiça`;
-      }
-
-      /* ---------- fluxo ---------- */
-      const fluxo = () => ['foto', 'dados', 'resultado', ...(S.c.res === 'neg' ? ['neg-tent', 'neg-motivo', ...(S.c.neg.motivo && S.c.neg.motivo !== 'ausente' ? ['neg-detalhe'] : [])] : ['pos-quando', 'pos-contrafe', 'pos-ciente']), 'diligencia', 'conferir'];
-      function valida(st) {
-        const c = S.c;
-        if (st === 'dados') { if (!c.mandado.trim()) return 'Digite o número do mandado.'; if (!c.nome.trim()) return 'Digite o nome da pessoa.'; if (!c.end.trim()) return 'Digite o endereço.' }
-        if (st === 'resultado' && !c.res) return 'Escolha Positivo ou Negativo.';
-        if (st === 'pos-quando' && (!c.pos.data || !c.pos.hora)) return 'Informe o dia e a hora.';
-        if (st === 'pos-contrafe' && !c.pos.contrafe) return 'Toque em uma das opções.';
-        if (st === 'pos-ciente' && !c.pos.ciente) return 'Toque em uma das opções.';
-        if (st === 'neg-tent' && !c.neg.tent.some(t => t.data && t.hora)) return 'Informe pelo menos um dia e hora.';
-        if (st === 'neg-motivo' && !c.neg.motivo) return 'Escolha o motivo.';
-        if (st === 'diligencia') { if (!c.dil.tipo) return 'Escolha uma opção.'; if (c.dil.tipo === 'guia' && !c.dil.guia.trim()) return 'Digite o número da guia.' }
-        return '';
-      }
-      const opc = (path, v, txt, sub = '') => `<button type="button" class="btn${get(path) === v ? ' sel' : ''}" data-set="${path}" data-v="${v}">${txt}${sub ? `<br><small class="note">${sub}</small>` : ''}</button>`;
-      const campo = (path, lab, extra = '', type = 'text') => `<label for="f-${path}">${lab}</label><input id="f-${path}" data-f="${path}" type="${type}" value="${esc(get(path))}" ${extra}>`;
-      const ato = () => S.c.ato === 'citacao' ? 'citar' : 'intimar';
-      const pessoa = () => esc(S.c.nome || 'a pessoa');
-
-      const TELAS = {
-        inicio: () => {
-          const cfgOk = store.cfg.oficial && store.cfg.cidade;
-          return `<h2>Bom trabalho${store.cfg.oficial ? ', ' + esc(store.cfg.oficial.split(' ')[0]) : ''}.</h2>
-  ${cfgOk ? '' : `<div class="warn">Antes da primeira certidão, informe seu nome e sua cidade. Eles vão no final do texto.</div>`}
-  <div class="stack">
-    ${cfgOk ? `<button class="btn pri big" type="button" data-act="nova">Nova certidão<small>Citação ou intimação</small></button>` : ''}
-    <button class="btn${cfgOk ? ' small' : ' pri big'}" type="button" data-act="cfg">${cfgOk ? 'Meus dados' : 'Informar meus dados'}</button>
-  </div>
-  <h2 class="section-title">Feitas neste aparelho</h2>
-  ${store.hist.length ? store.hist.map((h, i) => `<div class="card"><div class="hist"><div><span class="tag tag-${h.res}">${h.res === 'pos' ? 'Positiva' : 'Negativa'}</span><br><b>${esc(h.nome)}</b><br><span class="note">Mandado ${esc(h.mandado)} · ${esc(h.quando)}</span></div></div>
-    <div class="two history-actions"><button class="btn small" type="button" data-act="ver" data-i="${i}">Ver texto</button><button class="btn small" type="button" data-act="apagar" data-i="${i}">Apagar</button></div></div>`).join('')
-              : '<p class="note">Nenhuma certidão salva ainda. Elas ficam só neste celular.</p>'}`;
-        },
-        cfg: () => `<h2>Meus dados</h2><p>Aparecem na assinatura de todas as certidões.</p>
-  <label for="c-of">Seu nome completo</label><input id="c-of" data-cfg="oficial" value="${esc(store.cfg.oficial)}" autocomplete="name">
-  <label for="c-ci">Cidade da comarca</label><input id="c-ci" data-cfg="cidade" value="${esc(store.cfg.cidade)}">
-  <div class="stack"><button class="btn pri" type="button" data-act="cfgok">Salvar</button></div>`,
-        ver: () => {
-          const h = store.hist[S.ver]; return `<h2>${esc(h.nome)}</h2><textarea id="txt" readonly>${esc(h.texto)}</textarea>
-  <div class="stack"><button class="btn pri" type="button" data-act="copiar">Copiar texto</button><button class="btn small" type="button" data-act="inicio">Voltar ao início</button></div>`},
-        foto: () => `<h2>Foto do mandado</h2><p>Fotografe o mandado para olhar enquanto preenche. A foto não sai do celular.</p>
-  ${foto ? `<img class="thumb" src="${foto}" alt="Foto do mandado">` : ''}
-  <div class="stack"><label class="btn pri camera-label" for="cam">${foto ? 'Tirar outra foto' : 'Tirar foto'}</label>
-  <input id="cam" type="file" accept="image/*" capture="environment" hidden></div>
-  <p class="note">Nesta versão você digita os dados olhando a foto. Pode pular se preferir.</p>`,
-        dados: () => `<h2>Dados do mandado</h2>
-  ${foto ? `<img class="thumb" src="${foto}" alt="Foto do mandado">` : ''}
-  <label>O que o mandado manda fazer?</label>
-  <div class="two">${opc('ato', 'citacao', 'Citação')}${opc('ato', 'intimacao', 'Intimação')}</div>
-  ${campo('mandado', 'Número do mandado', 'inputmode="text"')}
-  ${campo('processo', 'Número do processo <span>(se quiser)</span>')}
-  ${campo('nome', 'Nome da pessoa', 'autocomplete="off"')}
-  <label>Tratamento</label><div class="two">${opc('gen', 'f', 'Senhora')}${opc('gen', 'm', 'Senhor')}</div>
-  ${campo('end', 'Endereço completo')}
-  <div class="stack"><button class="btn small" type="button" data-act="exemplo">Preencher com exemplo</button></div>
-  <p class="note">O exemplo usa dados inventados, só para testar.</p>`,
-        resultado: () => `<h2>Conseguiu ${ato()} ${pessoa()}?</h2>
-  <div class="stack"><button class="btn pos big" type="button" data-set="res" data-v="pos" data-go="1">Sim<small>Positivo: falei com a pessoa</small></button>
-  <button class="btn neg big" type="button" data-set="res" data-v="neg" data-go="1">Não<small>Negativo: não consegui</small></button></div>
-  <p class="note">Recusou a contrafé ou não quis assinar? Isso é <b>positivo</b>. Toque em Sim.</p>`,
-        'pos-quando': () => `<h2>Quando falou com ${pessoa()}?</h2>${campo('pos.data', 'Dia', '', 'date')}${campo('pos.hora', 'Hora', '', 'time')}`,
-        'pos-contrafe': () => `<h2>${pessoa()} recebeu a contrafé?</h2><p class="note">Contrafé é a cópia do mandado que você entrega.</p>
-  <div class="stack">${opc('pos.contrafe', 'recebeu', 'Recebeu')}${opc('pos.contrafe', 'recusou', 'Recusou receber')}</div>`,
-        'pos-ciente': () => `<h2>Assinou o ciente no mandado?</h2>
-  <div class="stack">${opc('pos.ciente', 'assinou', 'Assinou')}${opc('pos.ciente', 'recusou', 'Recusou assinar')}</div>`,
-        'neg-tent': () => `<h2>Quando você foi ao endereço?</h2><p>Coloque cada ida, com dia e hora.</p>
-  ${S.c.neg.tent.map((t, i) => `<div class="tent"><div><label for="t${i}d">${i + 1}ª ida · dia</label><input id="t${i}d" type="date" data-t="${i}" data-k="data" value="${esc(t.data)}"></div>
-  <div><label for="t${i}h">Hora</label><input id="t${i}h" type="time" data-t="${i}" data-k="hora" value="${esc(t.hora)}"></div>
-  ${S.c.neg.tent.length > 1 ? `<button class="x" type="button" data-act="rmt" data-i="${i}" aria-label="Remover ${i + 1}ª ida">✕</button>` : '<span></span>'}</div>`).join('')}
-  <div class="stack"><button class="btn small" type="button" data-act="addt">+ Adicionar outra ida</button></div>`,
-        'neg-motivo': () => `<h2>Por que não conseguiu?</h2><div class="stack">
-  ${opc('neg.motivo', 'mudou', 'Mudou-se')}${opc('neg.motivo', 'desconhecido', 'Ninguém conhece a pessoa')}
-  ${opc('neg.motivo', 'naolocal', 'Não achei o endereço')}${opc('neg.motivo', 'ausente', 'Não encontrei ninguém / a pessoa')}
-  ${opc('neg.motivo', 'falecido', 'A pessoa faleceu')}</div>
-  ${S.c.neg.motivo === 'ausente' ? `<div class="warn">Se você acha que a pessoa <b>está se escondendo</b>, o caminho é a citação por hora certa. Ela ainda não está nesta versão.</div>` : ''}`,
-        'neg-detalhe': () => {
-          const m = S.c.neg.motivo;
-          const inf = ['mudou', 'desconhecido', 'falecido'].includes(m) ? `<h2>Quem deu a informação?</h2>
-    ${campo('neg.infNome', 'Nome <span>(se a pessoa disse)</span>')}
-    <label>Tratamento</label><div class="two">${opc('neg.infGen', 'f', 'Senhora')}${opc('neg.infGen', 'm', 'Senhor')}</div>
-    <label for="f-rel">Quem é essa pessoa?</label><select id="f-rel" data-f="neg.infRel"><option value="">Não informar</option>
-    ${Object.keys(REL).map(k => `<option value="${k}"${S.c.neg.infRel === k ? ' selected' : ''}>${({ morador: 'Mora no imóvel', vizinho: 'Vizinho(a)', porteiro: 'Porteiro(a)', zelador: 'Zelador(a)', parente: 'Parente' })[k]}</option>`).join('')}</select>` : '';
-          const extra = m === 'mudou' ? campo('neg.novo', 'Novo endereço <span>(se souberem)</span>') :
-            m === 'naolocal' ? campo('neg.obs', 'O que aconteceu? <span>(ex.: a rua não tem esse número)</span>') :
-              m === 'falecido' ? campo('neg.obs', 'Quando faleceu? <span>(ex.: em março de 2026)</span>') : '';
-          return (inf || '<h2>Mais detalhes</h2>') + extra;
-        },
-        diligencia: () => `<h2>Como foi paga a diligência?</h2><div class="stack">${opc('dil.tipo', 'gratuito', 'Ato gratuito')}${opc('dil.tipo', 'guia', 'Guia de diligência')}${opc('dil.tipo', 'nada', 'Não colocar')}</div>
-  ${S.c.dil.tipo === 'guia' ? campo('dil.guia', 'Número da guia', 'inputmode="numeric"') + campo('dil.valor', 'Valor em R$ <span>(ex.: 115,26)</span>', 'inputmode="decimal"') : ''}`,
-        conferir: () => {
-          if (!S.c.editado || !S.c.texto) S.c.texto = gerar();
-          return `<h2>Confira o texto</h2><div class="warn">Leia tudo antes de assinar. Pode tocar no texto e corrigir.</div>
-  <textarea id="txt" data-f="texto">${esc(S.c.texto)}</textarea>
-  <div class="stack"><button class="btn pri" type="button" data-act="copiar">Copiar texto</button>
-  <button class="btn pos" type="button" data-act="salvar">Salvar e terminar</button>
-  ${S.c.editado ? '<button class="btn small" type="button" data-act="refazer">Desfazer minhas mudanças</button>' : ''}</div>`;
-        }
-      };
-
-      function render() {
-        const st = S.step, fl = fluxo(), i = fl.indexOf(st);
-        $('app').innerHTML = (S.err ? `<div class="err" role="alert">${esc(S.err)}</div>` : '') + TELAS[st]();
-        $('prog').style.width = i < 0 ? '0' : ((i + 1) / fl.length * 100) + '%';
-        $('foot').hidden = i < 0;
-        $('seguir').hidden = st === 'conferir';
-        $('seguir').textContent = st === 'foto' && !foto ? 'Pular foto' : st === 'diligencia' ? 'Ver certidão' : 'Continuar';
-        $('foot').querySelector('.in').classList.toggle('one-column', st === 'conferir');
-        window.claude?.hot?.snapshot?.(() => ({ step: S.step, c: S.c, ver: S.ver }));
-      }
-      function ir(d) {
-        const fl = fluxo(), i = fl.indexOf(S.step);
-        if (d > 0) { const e = valida(S.step); if (e) { S.err = e; render(); scrollTo(0, 0); return } }
-        S.err = '';
-        const n = i + d; S.step = n < 0 ? 'inicio' : fl[Math.min(n, fl.length - 1)];
-        render(); scrollTo(0, 0);
-      }
-      const toast = (t) => { const b = document.querySelector('[data-act=copiar]'); if (b) { const o = b.textContent; b.textContent = t; setTimeout(() => b.textContent = o, 1800) } };
-
-      document.addEventListener('click', async e => {
-        const b = e.target.closest('[data-set],[data-act]'); if (!b) return;
-        if (b.dataset.set) {
-          const p = b.dataset.set; set(p, b.dataset.v); S.err = '';
-          if (p === 'res' || p === 'neg.motivo') S.c.editado = false;
-          const auto = b.dataset.go || ['pos.contrafe', 'pos.ciente'].includes(p) || (p === 'neg.motivo' && b.dataset.v !== 'ausente') || (p === 'dil.tipo' && b.dataset.v !== 'guia');
-          if (auto) ir(1); else render(); return;
-        }
-        const a = b.dataset.act, i = +b.dataset.i;
-        if (a === 'nova') { S.c = novo(); foto = ''; S.step = 'foto'; S.err = ''; render() }
-        if (a === 'cfg') { S.step = 'cfg'; render() }
-        if (a === 'cfgok') { if (!store.cfg.oficial.trim() || !store.cfg.cidade.trim()) { S.err = 'Preencha nome e cidade.'; render(); return } save(); S.err = ''; S.step = 'inicio'; render() }
-        if (a === 'inicio') { S.step = 'inicio'; S.err = ''; render() }
-        if (a === 'ver') { S.ver = i; S.step = 'ver'; render() }
-        if (a === 'apagar') { if (b.dataset.ok) { store.hist.splice(i, 1); save(); render() } else { b.dataset.ok = 1; b.textContent = 'Toque de novo para apagar' } }
-        if (a === 'exemplo') { Object.assign(S.c, { mandado: '625.2026/000123-4', processo: '1000123-45.2026.8.26.0625', nome: 'Maria Aparecida dos Santos', gen: 'f', end: 'Rua das Palmeiras, 120, Centro, Taubaté/SP' }); render() }
-        if (a === 'addt') { S.c.neg.tent.push({ data: '', hora: '' }); render() }
-        if (a === 'rmt') { S.c.neg.tent.splice(i, 1); render() }
-        if (a === 'refazer') { S.c.editado = false; S.c.texto = ''; render() }
-        if (a === 'copiar') { const t = $('txt'); try { await navigator.clipboard.writeText(t.value); toast('Copiado!') } catch (err) { t.removeAttribute('readonly'); t.select(); try { document.execCommand('copy'); toast('Copiado!') } catch (e2) { toast('Selecione e copie') } } }
-        if (a === 'salvar') { const c = S.c; store.hist.unshift({ nome: c.nome, mandado: c.mandado, res: c.res, texto: c.texto, quando: new Date().toLocaleDateString('pt-BR') }); save(); S.step = 'inicio'; render(); scrollTo(0, 0) }
-      });
-      document.addEventListener('input', e => {
-        const t = e.target;
-        if (t.dataset.f) { set(t.dataset.f, t.value); if (t.dataset.f === 'texto') S.c.editado = true; window.claude?.hot?.snapshot?.(() => ({ step: S.step, c: S.c, ver: S.ver })) }
-        if (t.dataset.cfg) store.cfg[t.dataset.cfg] = t.value;
-        if (t.dataset.t) S.c.neg.tent[+t.dataset.t][t.dataset.k] = t.value;
-      });
-      document.addEventListener('change', e => {
-        if (e.target.id === 'f-rel') { set('neg.infRel', e.target.value) }
-        if (e.target.id === 'cam' && e.target.files[0]) { if (foto) URL.revokeObjectURL(foto); foto = URL.createObjectURL(e.target.files[0]); render() }
-      });
-      $('voltar').onclick = () => ir(-1);
-      $('seguir').onclick = () => ir(1);
-      $('home').onclick = () => { S.step = 'inicio'; S.err = ''; render() };
-
-      const start = d => { if (d && d.step && TELAS[d.step] && d.step !== 'ver') { S.step = d.step; S.c = Object.assign(novo(), d.c || {}) } render() };
-      window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
-    }
-  </script>
-  <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { })) }</script>
+  <!-- Leitor de texto (global Tesseract) -->
+  <script src="vendor/tesseract/tesseract.min.js"></script>
+  <!-- App -->
+  <script type="module" src="js/main.js"></script>
 </body>
-
 </html>

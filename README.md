@@ -1,40 +1,74 @@
 # Certidão Fácil
 
-Protótipo de app para oficial de justiça montar certidões de **citação** e **intimação**, **positivas** e **negativas**, respondendo perguntas simples, uma por tela.
+App para oficial de justiça **digitalizar o mandado**, ler os dados automaticamente e montar certidões de **citação** e **intimação**, **positivas** e **negativas**, respondendo perguntas simples, uma por tela.
 
 ## O que já faz
-- Foto do mandado para consulta (não sai do celular)
+- **Digitalizar mandado:** foto pela câmera ou galeria, ajuste das 4 pontas da folha, endireita e deixa com cara de documento escaneado
+- **Leitura automática** no próprio celular, sem enviar a foto: tipo de ato, número do mandado, processo, nome, Senhor ou Senhora, endereço, guia e valor
+- Campos lidos aparecem em verde para conferir
 - Certidão positiva: dia e hora, contrafé recebida ou recusada, ciente assinado ou recusado
 - Certidão negativa: várias idas ao endereço, motivo (mudou-se, desconhecido, endereço não localizado, ausente, falecido), quem informou e novo endereço
 - Concordância automática com Senhora ou Senhor
-- Diligência: ato gratuito ou guia com valor
-- Texto editável, botão de copiar e histórico salvo no aparelho
-- Funciona sem internet depois de aberto uma vez
+- Texto editável, copiar, histórico e contador do mês
+- Aba **Melhorias** para guardar sugestões e enviar pelo WhatsApp
+- Funciona no celular e no computador, instala na tela inicial e abre sem internet depois do primeiro uso
 
 ## O que ainda não faz
-- Ler o mandado sozinho pela foto (precisa de servidor com IA)
 - Citação por hora certa
 - Penhora, arresto, busca e apreensão e outros atos
-- Guardar os dados fora do aparelho
+- Guardar dados fora do aparelho
+- Ler mandado escrito à mão ou foto muito escura
 
-## Arquivos
-| Arquivo | Para que serve |
-|---|---|
-| `index.html` | O app inteiro (telas, textos e lógica) |
-| `manifest.json` | Permite instalar na tela inicial do celular |
-| `sw.js` | Guarda o app para abrir sem internet |
-| `icon.svg` | Ícone do app |
+## Estrutura
+
+```
+index.html                    só a estrutura da página
+manifest.json, sw.js          instalação e uso sem internet
+assets/icones/                ícone do app
+
+css/
+  base.css                    cores, fonte e regras gerais
+  layout.css                  menu, conteúdo, rodapé, colunas (celular e computador)
+  componentes.css             botões, campos, cartões, avisos
+  telas/                      estilo próprio de cada tela
+
+js/
+  main.js                     ponto de entrada
+  estado.js                   certidão em andamento e dados salvos no aparelho
+  navegacao.js                desenha a tela e troca de tela
+  eventos.js                  liga toques e digitação às ações
+  util/                       formatação de texto e datas, ícones
+  certidao/
+    texto.js                  monta o texto da certidão
+    fluxo.js                  ordem das perguntas e validação
+  telas/                      HTML de cada tela
+  acoes/                      o que cada botão faz
+  scanner/
+    digitalizador.js          acha as pontas, endireita e clareia a foto
+    leitor.js                 lê o texto da imagem
+    separar-dados.js          separa número, nome, endereço etc.
+
+vendor/tesseract/             leitor de texto (Tesseract.js 5.1.1, Apache 2.0)
+```
+
+## Rodar no computador
+Abrir o `index.html` direto não funciona, porque o app usa módulos. Rode um servidor na pasta:
+
+```
+python -m http.server 8000
+```
+
+e acesse `http://localhost:8000`.
 
 ## Publicar no GitHub Pages
-1. Suba estes arquivos na raiz do repositório.
-2. Em **Settings → Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e salve.
-3. Em 1 a 2 minutos o app fica em `https://SEU-USUARIO.github.io/certidao-facil/`.
+1. Em **Settings → Pages**, escolha **Deploy from a branch**, a branch desta versão e a pasta `/ (root)`.
+2. Em 1 a 2 minutos o app fica em `https://samuelribeirodev.github.io/certificaFacil/`.
 
 ## Instalar no celular
-- **Android (Chrome):** abra o link, toque nos três pontos e em **Adicionar à tela inicial**.
-- **iPhone (Safari):** abra o link, toque em **Compartilhar** e em **Adicionar à Tela de Início**.
+- **Android (Chrome):** três pontos → **Adicionar à tela inicial**.
+- **iPhone (Safari):** Compartilhar → **Adicionar à Tela de Início**.
 
 ## Privacidade
-Tudo fica no navegador do próprio celular. Nada é enviado para servidor. Se limpar os dados do navegador, o histórico some.
+A foto, a leitura e as certidões ficam no navegador do próprio aparelho. Nada é enviado para servidor.
 
 > Os textos das certidões são modelos provisórios e precisam ser revisados por um oficial de justiça antes do uso real.

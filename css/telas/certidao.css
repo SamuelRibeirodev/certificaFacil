@@ -1,0 +1,5 @@
+/* Passos da certidão e histórico */
+.tent { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+.x { min-height: 56px; min-width: 56px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); cursor: pointer; }
+
+.grid-hist { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }

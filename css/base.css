@@ -1,0 +1,50 @@
+/* Cores, fonte e regras gerais */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#eef2f8, #0c1222);
+  --card: light-dark(#fff, #161f36);
+  --ink: light-dark(#101a30, #eef1f8);
+  --mut: light-dark(#4c5870, #a7b1c7);
+  --line: light-dark(#d4dbe7, #2a3554);
+  --pri: light-dark(#14306b, #86a6ff);
+  --priInk: light-dark(#fff, #0a1020);
+  --soft: light-dark(#e3eaf7, #1e2946);
+  --pos: #17703f;
+  --neg: #b0431a;
+  --azul: #1f4fbf;
+  --verde: #17703f;
+  --laranja: #c2541b;
+  --petroleo: #0f6e7a;
+  --ardosia: #3b4a66;
+  --menu: 230px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3 { line-height: 1.12; margin: 0 0 .4em; }
+h2 { font-size: clamp(24px, 4vw, 32px); }
+p { margin: .3em 0 .8em; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pri); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+svg.i {
+  width: 26px; height: 26px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

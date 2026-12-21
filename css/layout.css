@@ -1,0 +1,57 @@
+/* Estrutura da página: menu, conteúdo e rodapé dos passos */
+.shell { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+
+main { padding: 0 0 110px; }
+.wrap { max-width: 1080px; margin: auto; padding: 20px 16px; }
+.flow { max-width: 760px; margin: auto; }
+.flow.largo { max-width: 1080px; }
+
+/* Menu: barra embaixo no celular */
+.tabs {
+  position: fixed; inset: auto 0 0 0; z-index: 5;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--card); border-top: 1px solid var(--line);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.tabs button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: 0; border-radius: 12px; cursor: pointer;
+  padding: 6px 2px; min-height: 56px; font-size: 14px; color: var(--mut);
+}
+.tabs button.on { color: var(--pri); font-weight: 700; background: var(--soft); }
+.tabs .marca { display: none; }
+body.fluxo .tabs { display: none; }
+
+/* Rodapé com Voltar e Continuar durante a certidão */
+.foot {
+  position: fixed; inset: auto 0 0 0; z-index: 6;
+  background: var(--bg); border-top: 1px solid var(--line);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.foot .in { max-width: 760px; margin: auto; display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+.foot .in.unico { grid-template-columns: 1fr; }
+.foot .back { min-width: 110px; }
+
+/* Duas colunas: foto ao lado dos campos no computador */
+.cols { display: grid; gap: 20px; }
+
+@media (max-width: 899px) {
+  .cols .fixo .thumb { max-height: 26vh; }
+}
+
+/* Computador: menu vira coluna lateral */
+@media (min-width: 900px) {
+  .shell { grid-template-columns: var(--menu) 1fr; }
+  .tabs {
+    position: sticky; top: 0; height: 100vh; inset: auto;
+    display: flex; flex-direction: column; gap: 6px;
+    border-top: 0; border-right: 1px solid var(--line); padding: 20px 12px;
+  }
+  .tabs button { flex-direction: row; justify-content: flex-start; gap: 12px; font-size: 17px; padding: 10px 14px; min-height: 50px; }
+  .tabs .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--pri); padding: 6px 10px 18px; }
+  body.fluxo .tabs { display: flex; }
+  main { padding-bottom: 40px; }
+  .foot { left: var(--menu); }
+  .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+  .cols .fixo { position: sticky; top: 16px; }
+}

@@ -1,0 +1,27 @@
+/* Digitalizar: ajuste das pontas, leitura e resultado */
+.scan { background: #0b0f1a; border-radius: 20px; padding: 12px; color: #fff; }
+.scan svg { display: block; width: 100%; max-height: 62vh; touch-action: none; border-radius: 12px; }
+.sc-area { fill: #2f6bff33; stroke: #4f8bff; }
+.sc-ponto { fill: #fff; stroke: #2f6bff; stroke-width: 6; }
+.sc-canto { cursor: grab; }
+
+/* Linha azul passando sobre a folha enquanto lê */
+.lendo { position: relative; overflow: hidden; border-radius: 12px; background: #fff; }
+.lendo img { display: block; width: 100%; max-height: 62vh; object-fit: contain; }
+.lendo::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 70px; top: -70px;
+  background: linear-gradient(#4f8bff00, #4f8bff66, #4f8bff00);
+  border-bottom: 3px solid #4f8bff;
+  animation: varre 1.8s linear infinite;
+}
+@keyframes varre { to { top: 100%; } }
+
+.dicas { display: grid; gap: 10px; }
+.dicas div { display: flex; gap: 10px; align-items: center; font-size: 16px; }
+
+.lido-lista { display: grid; gap: 6px; }
+.lido-lista div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.lido-lista div > span:first-child { flex: none; }
+.lido-lista b { text-align: right; }
+.ok { color: #1f9d55; font-weight: 700; }
+.nao { color: var(--mut); }

@@ -1,14 +1,14 @@
 {
   "name": "Certidão Fácil",
   "short_name": "Certidão",
-  "description": "Monte certidões de citação e intimação, positivas e negativas.",
+  "description": "Digitalize o mandado e monte certidões de citação e intimação, positivas e negativas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6fa",
+  "background_color": "#eef2f8",
   "theme_color": "#14306b",
   "lang": "pt-BR",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "assets/icones/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
