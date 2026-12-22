@@ -1,13 +1,15 @@
 # Certidão Fácil
 
+**Acesse o app:** https://samuelribeirodev.github.io/certificaFacil/
+
 App para oficial de justiça **digitalizar o mandado**, ler os dados automaticamente e montar certidões de **citação** e **intimação**, **positivas** e **negativas**, respondendo perguntas simples, uma por tela.
 
 ## O que já faz
 - **Digitalizar mandado:** foto pela câmera ou galeria, ajuste das 4 pontas da folha, endireita e deixa com cara de documento escaneado
 - **Leitura automática** no próprio celular, sem enviar a foto: tipo de ato, número do mandado, processo, nome, Senhor ou Senhora, endereço, guia e valor
 - Campos lidos aparecem em verde para conferir
-- Certidão positiva: dia e hora, contrafé recebida ou recusada, ciente assinado ou recusado
-- Certidão negativa: várias idas ao endereço, motivo (mudou-se, desconhecido, endereço não localizado, ausente, falecido), quem informou e novo endereço
+- Certidão positiva: contrafé recebida ou recusada, ciente assinado ou recusado
+- Certidão negativa: motivo (mudou-se, desconhecido, endereço não localizado, ausente, falecido), quem informou e novo endereço
 - Concordância automática com Senhora ou Senhor
 - Texto editável, copiar, histórico e contador do mês
 - Aba **Melhorias** para guardar sugestões e enviar pelo WhatsApp
@@ -18,6 +20,16 @@ App para oficial de justiça **digitalizar o mandado**, ler os dados automaticam
 - Penhora, arresto, busca e apreensão e outros atos
 - Guardar dados fora do aparelho
 - Ler mandado escrito à mão ou foto muito escura
+
+## Versões
+Cada versão fica numa branch própria.
+
+| Branch | O que mudou |
+|---|---|
+| `primeiraVersao` | Certidões de citação e intimação, positivas e negativas, digitando os dados |
+| `segundaVersao` | Digitalizar e ler o mandado pela foto, tela em blocos, aba Melhorias, código em pastas |
+| `terceiraVersao` | Identidade visual própria: verde-petróleo, amarelo-sol e cantos de scanner |
+| `quartaVersao` | Certidão sem o dia e a hora da diligência, a pedido do oficial que testou (fica só a data da certidão no final) |
 
 ## Identidade visual
 - **Conceito:** o oficial na rua, com o papel na mão. O símbolo são os 4 cantos de scanner enquadrando a folha.
