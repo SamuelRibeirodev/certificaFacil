@@ -38,8 +38,6 @@ const resultado = () => `
   </div>
   <p class="note">Recusou a contrafé ou não quis assinar? Isso é <b>positivo</b>. Toque em Sim.</p>`;
 
-const posQuando = () => `<h2>Quando falou com ${pessoa()}?</h2>${campo('pos.data', 'Dia', '', 'date')}${campo('pos.hora', 'Hora', '', 'time')}`;
-
 const posContrafe = () => `
   <h2>${pessoa()} recebeu a contrafé?</h2>
   <p class="note">Contrafé é a cópia do mandado que você entrega.</p>
@@ -48,21 +46,6 @@ const posContrafe = () => `
 const posCiente = () => `
   <h2>Assinou o ciente no mandado?</h2>
   <div class="stack">${opcao('pos.ciente', 'assinou', 'Assinou')}${opcao('pos.ciente', 'recusou', 'Recusou assinar')}</div>`;
-
-function negIdas() {
-  const idas = S.c.neg.tent;
-  const linha = (t, i) => `
-    <div class="tent">
-      <div><label for="t${i}d">${i + 1}ª ida · dia</label><input id="t${i}d" type="date" data-ida="${i}" data-k="data" value="${esc(t.data)}"></div>
-      <div><label for="t${i}h">Hora</label><input id="t${i}h" type="time" data-ida="${i}" data-k="hora" value="${esc(t.hora)}"></div>
-      ${idas.length > 1 ? `<button class="x" type="button" data-act="remover-ida" data-i="${i}" aria-label="Remover ${i + 1}ª ida">✕</button>` : '<span></span>'}
-    </div>`;
-  return `
-    <h2>Quando você foi ao endereço?</h2>
-    <p>Coloque cada ida, com dia e hora.</p>
-    ${idas.map(linha).join('')}
-    <div class="stack"><button class="btn small" type="button" data-act="adicionar-ida">+ Adicionar outra ida</button></div>`;
-}
 
 const negMotivo = () => `
   <h2>Por que não conseguiu?</h2>
@@ -125,7 +108,7 @@ function conferir() {
 
 export const TELAS_CERTIDAO = {
   dados, resultado,
-  'pos-quando': posQuando, 'pos-contrafe': posContrafe, 'pos-ciente': posCiente,
-  'neg-tent': negIdas, 'neg-motivo': negMotivo, 'neg-detalhe': negDetalhe,
+  'pos-contrafe': posContrafe, 'pos-ciente': posCiente,
+  'neg-motivo': negMotivo, 'neg-detalhe': negDetalhe,
   diligencia, conferir
 };

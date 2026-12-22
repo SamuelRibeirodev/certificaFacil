@@ -1,5 +1,6 @@
 // Monta o texto da certidão a partir das respostas. Só afirma o que foi respondido.
-import { dataBr, horaBr, hojePorExtenso } from '../util/formatar.js';
+// O dia e a hora da diligência não entram no texto; só a data da certidão, no fecho.
+import { hojePorExtenso } from '../util/formatar.js';
 
 // Quem deu a informação, no masculino e no feminino.
 export const RELACOES = {
@@ -14,16 +15,13 @@ function corpoPositivo(c, g) {
   const p = c.pos;
   const contrafe = p.contrafe === 'recebeu' ? 'aceitou a contrafé que lhe ofereci' : 'recusou-se a receber a contrafé que lhe ofereci';
   const ciente = p.ciente === 'assinou' ? 'exarou sua nota de ciente no mandado' : 'recusou-se a exarar a nota de ciente no mandado';
-  return `no dia ${dataBr(p.data)}, às ${horaBr(p.hora)}, dirigi-me ao endereço ${c.end} e, aí sendo, ` +
+  return `dirigi-me ao endereço ${c.end} e, aí sendo, ` +
     `${g.citacao ? 'CITEI' : 'INTIMEI'} ${g.tratamento} ${c.nome.toUpperCase()} de todo o conteúdo do mandado, ` +
     `cuja leitura lhe fiz, ${g.qual} ${contrafe} e ${ciente}.`;
 }
 
 function corpoNegativo(c, g) {
   const n = c.neg;
-  const idas = n.tent.filter(t => t.data).map(t => `${dataBr(t.data)}, às ${horaBr(t.hora)}`);
-  const quando = idas.length === 1 ? `no dia ${idas[0]},` : `nos dias ${idas.slice(0, -1).join(', ')} e ${idas.at(-1)},`;
-
   const motivos = {
     mudou: `tendo em vista que ${g.destinatario} mudou-se do local${n.novo ? `, residindo atualmente em ${n.novo}` : ', em lugar ignorado'}`,
     desconhecido: `tendo em vista que ${g.destinatario} é ${g.f ? 'desconhecida' : 'desconhecido'} no local`,
@@ -40,7 +38,7 @@ function corpoNegativo(c, g) {
     informante = `, conforme informação prestada ${fem ? 'pela Sra.' : 'pelo Sr.'} ${n.infNome}${quem}`;
   }
 
-  return `dirigi-me ${quando} ao endereço ${c.end} e, aí sendo, DEIXEI DE ${g.citacao ? 'CITAR' : 'INTIMAR'} ` +
+  return `dirigi-me ao endereço ${c.end} e, aí sendo, DEIXEI DE ${g.citacao ? 'CITAR' : 'INTIMAR'} ` +
     `${g.tratamento} ${c.nome.toUpperCase()}, ${motivos[n.motivo]}${informante}.`;
 }
 

@@ -17,8 +17,6 @@ const ACOES = {
   // certidão
   manual: () => certidao.comecarSemFoto(),
   exemplo: () => certidao.preencherExemplo(),
-  'adicionar-ida': () => certidao.adicionarIda(),
-  'remover-ida': (b, i) => certidao.removerIda(i),
   'desfazer-texto': () => certidao.desfazerTexto(),
   'salvar-certidao': () => certidao.salvarCertidao(),
   copiar: b => certidao.copiarTexto(b),
@@ -69,7 +67,6 @@ function aoDigitar(e) {
   }
   if (t.dataset.cfg) store.cfg[t.dataset.cfg] = t.value;
   if (t.dataset.sugf) { S.sugestao[t.dataset.sugf] = t.value; guardarRascunho(); }
-  if (t.dataset.ida) S.c.neg.tent[+t.dataset.ida][t.dataset.k] = t.value;
 }
 
 function aoMudar(e) {

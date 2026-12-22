@@ -1,14 +1,12 @@
 // Estado do app: a certidão em andamento, a tela atual e o que fica salvo no aparelho.
-import { hoje, agora } from './util/formatar.js';
-
 const CHAVE = 'certidao-facil-v1';
 
 // Uma certidão em branco.
 export const novaCertidao = () => ({
   ato: 'citacao', mandado: '', processo: '', nome: '', gen: 'f', end: '', res: '',
   lidos: [], // campos que vieram da leitura da foto
-  pos: { data: hoje(), hora: agora(), contrafe: '', ciente: '' },
-  neg: { tent: [{ data: hoje(), hora: agora() }], motivo: '', infNome: '', infGen: 'f', infRel: '', novo: '', obs: '' },
+  pos: { contrafe: '', ciente: '' },
+  neg: { motivo: '', infNome: '', infGen: 'f', infRel: '', novo: '', obs: '' },
   dil: { tipo: '', guia: '', valor: '' },
   texto: '', editado: false
 });
@@ -38,7 +36,7 @@ try {
 
 export const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(store)); } catch (e) {} };
 
-// Lê e escreve campos da certidão pelo caminho, ex.: 'pos.data'.
+// Lê e escreve campos da certidão pelo caminho, ex.: 'pos.contrafe'.
 export const lerCampo = caminho => caminho.split('.').reduce((o, k) => o?.[k], S.c);
 export const escreverCampo = (caminho, valor) => {
   const partes = caminho.split('.');

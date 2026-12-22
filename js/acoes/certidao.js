@@ -1,4 +1,4 @@
-// Ações da certidão: começar sem foto, exemplo, idas, salvar e copiar.
+// Ações da certidão: começar sem foto, exemplo, salvar e copiar.
 import { S, store, midia, salvar, novaCertidao, escreverCampo } from '../estado.js';
 import { $, dataCurta } from '../util/formatar.js';
 import { render, irPara, mudarPasso, avisarNoBotao } from '../navegacao.js';
@@ -30,8 +30,6 @@ export function preencherExemplo() {
   render();
 }
 
-export function adicionarIda() { S.c.neg.tent.push({ data: '', hora: '' }); render(); }
-export function removerIda(i) { S.c.neg.tent.splice(i, 1); render(); }
 export function desfazerTexto() { S.c.editado = false; S.c.texto = ''; render(); }
 
 export function salvarCertidao() {

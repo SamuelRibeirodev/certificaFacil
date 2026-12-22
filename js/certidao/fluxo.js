@@ -1,13 +1,13 @@
 // Ordem das perguntas e o que cada uma exige antes de seguir.
 
 // Todas as telas que fazem parte do passo a passo da certidão.
-export const TELAS_DO_FLUXO = ['dados', 'resultado', 'pos-quando', 'pos-contrafe', 'pos-ciente', 'neg-tent', 'neg-motivo', 'neg-detalhe', 'diligencia', 'conferir'];
+export const TELAS_DO_FLUXO = ['dados', 'resultado', 'pos-contrafe', 'pos-ciente', 'neg-motivo', 'neg-detalhe', 'diligencia', 'conferir'];
 
 // Sequência para a certidão atual (muda entre positiva e negativa).
 export function passosDa(c) {
   const meio = c.res === 'neg'
-    ? ['neg-tent', 'neg-motivo', ...(c.neg.motivo && c.neg.motivo !== 'ausente' ? ['neg-detalhe'] : [])]
-    : ['pos-quando', 'pos-contrafe', 'pos-ciente'];
+    ? ['neg-motivo', ...(c.neg.motivo && c.neg.motivo !== 'ausente' ? ['neg-detalhe'] : [])]
+    : ['pos-contrafe', 'pos-ciente'];
   return ['dados', 'resultado', ...meio, 'diligencia', 'conferir'];
 }
 
@@ -22,17 +22,11 @@ export function validar(tela, c) {
     case 'resultado':
       if (!c.res) return 'Escolha Sim ou Não.';
       break;
-    case 'pos-quando':
-      if (!c.pos.data || !c.pos.hora) return 'Informe o dia e a hora.';
-      break;
     case 'pos-contrafe':
       if (!c.pos.contrafe) return 'Toque em uma das opções.';
       break;
     case 'pos-ciente':
       if (!c.pos.ciente) return 'Toque em uma das opções.';
-      break;
-    case 'neg-tent':
-      if (!c.neg.tent.some(t => t.data && t.hora)) return 'Informe pelo menos um dia e hora.';
       break;
     case 'neg-motivo':
       if (!c.neg.motivo) return 'Escolha o motivo.';
